@@ -88,6 +88,8 @@ jobs:
                 s/\[([^\]]+)\]\(\.?\/?docs\/development\/([^)\.]+)(\.md)?\)/[$1](development-$2)/g;
                 # 更新 docs/community/ 链接
                 s/\[([^\]]+)\]\(\.?\/?docs\/community\/([^)\.]+)(\.md)?\)/[$1](community-$2)/g;
+                # Android 开发预览
+                s/\[([^\]]+)\]\(\.?\/?docs\/android\/([^)\.]+)(\.md)?\)/[$1](android-$2)/g;
                 # 兼容旧的 docs/CONTRIBUTING 链接
                 s/\[([^\]]+)\]\(\.?\/?docs\/CONTRIBUTING(\.md)?\)/[$1](community-Contributing)/g;
                 # 更新 README 链接为 Home

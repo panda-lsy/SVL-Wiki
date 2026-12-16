@@ -1,0 +1,7 @@
+name = "svl-wiki-v2-preview"
+compatibility_date = "2026-12-16"
+workers_dev = true
+
+[assets]
+directory = ".vitepress/dist"
+html_handling = "auto-trailing-slash"

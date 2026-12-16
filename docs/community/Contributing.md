@@ -55,36 +55,20 @@ Wiki 接受以下几种类型的贡献：
 | **Wiki 内容贡献**  | 改进文档、添加教程、修复错误                               | 本文档                                     |
 | **社区资源本地化** | 为 Mod、整合包在 Curseforge/NexusMods 上的信息添加中文翻译 | [本地化贡献指南](./Localization-Contributing) |
 
-## 官方预览渠道
+## 官方文档渠道
 
-Wiki 目前有四个官方预览渠道：
+| 渠道 | 地址 | 说明 |
+| --- | --- | --- |
+| 官方 Wiki | [wiki.svl.qzz.io](https://wiki.svl.qzz.io/) | VitePress 静态生成，Cloudflare Workers 托管 |
+| Wiki 仓库 Wiki | [GitHub Wiki](https://github.com/panda-lsy/SVL-Wiki/wiki) | 原生 Wiki 镜像 |
+| 启动器仓库 Wiki | [SVL Wiki](https://github.com/panda-lsy/SVL-StardewValleyLauncher/wiki) | 主项目镜像 |
+| Gitee Wiki | [Gitee Wiki](https://gitee.com/mc_shengxia/SVL-StardewValleyLauncher/wikis) | Gitee 镜像 |
 
-| 渠道                | 地址                                                                                                                        | 说明                                                   |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Wiki 仓库 Wiki      | [https://github.com/panda-lsy/SVL-Wiki/wiki](https://github.com/panda-lsy/SVL-Wiki/wiki)                                       | GitHub Wiki 原生预览                                   |
-| SVL 启动器仓库 Wiki | [https://github.com/panda-lsy/SVL-StardewValleyLauncher/wiki](https://github.com/panda-lsy/SVL-StardewValleyLauncher/wiki)     | 主项目仓库的 Wiki                                      |
-| Gitee Wiki          | [https://gitee.com/mc_shengxia/SVL-StardewValleyLauncher/wikis](https://gitee.com/mc_shengxia/SVL-StardewValleyLauncher/wikis) | Gitee 镜像 Wiki                                        |
-| 阿里云挂载 Wiki     | [https://marki.89b52195.er.aliyun-esa.net/](https://marki.89b52195.er.aliyun-esa.net/)                                         | 由[Marki](https://github.com/Freakz3z/Marki) 提供技术支持 |
+原阿里云 ESA / Marki 属于历史展示方案，不再是官方 Wiki 的运行依赖。原资源暂未删除，也不作为已验证的可用备用站。
 
 ## 自动同步机制
 
-所有四个渠道都会自动从 [SVL-Wiki 仓库](https://github.com/panda-lsy/SVL-Wiki) 加载内容：
-
-```
-┌─────────────────────────────────────┐
-│       SVL-Wiki 仓库 (源)            │
-│   https://github.com/panda-lsy/SVL-Wiki
-└──────────────┬──────────────────────┘
-               │ 自动同步
-       ┌───────┼───────┬───────┐
-       ▼       ▼       ▼       ▼
-   ┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐
-   │ Wiki  │ │ 启动器│ │ Gitee │ │ 阿里云│
-   │ 仓库  │ │  Wiki │ │  Wiki │ │ Marki │
-   └───────┘ └───────┘ └───────┘ └───────┘
-```
-
-当仓库更新时，GitHub Actions 会自动将内容同步到所有预览渠道。
+SVL-Wiki 的 main 是唯一文档来源。GitHub Actions 的原生 Wiki 同步工作流保留；官网 Wiki 由 VitePress 单独构建并通过 Wrangler 发布。专用 CI Token 配置及首次验证完成前，Cloudflare 采用受控手动部署，不承诺自动更新。
 
 ## 贡献方式概述
 
@@ -229,18 +213,12 @@ docs/
 
 你可以使用以下工具在本地预览 Wiki：
 
-**使用 GitBook CLI：**
+**使用 VitePress：**
 
 ```bash
-npm install -g gitbook-cli
-gitbook serve
-```
-
-**使用 MkDocs：**
-
-```bash
-pip install mkdocs
-mkdocs serve
+npm ci
+npm run docs:dev
+npm run docs:build
 ```
 
 **使用 VS Code 插件：**

@@ -47,3 +47,8 @@
 <p align="center">
   <small>SVL © 2026 - Present</small>
 </p>
+
+
+**Android 开发预览**
+
+- [Android 开发状态与运行路径](docs/android/Overview)
