@@ -13,7 +13,8 @@ node scripts/apply-wiki-mirror.mjs "$source" "$temp/repo"
 git -C "$temp/repo" config user.name 'github-actions[bot]'
 git -C "$temp/repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 git -C "$temp/repo" add -A
-git -C "$temp/repo" diff --cached --check
+# Markdown hard breaks use two trailing spaces; retain them, still reject conflict markers.
+git -C "$temp/repo" -c core.whitespace=-blank-at-eol diff --cached --check
 if git -C "$temp/repo" diff --cached --quiet; then
   echo "$target: unchanged"
 else
