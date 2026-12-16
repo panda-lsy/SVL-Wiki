@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/icon.png" alt="SVL Logo" width="128" height="128">
+  <img src="./images/icon.png" alt="SVL Logo" width="128" height="128">
 </p>
 
 <h1 align="center">SVL Wiki</h1>
@@ -9,6 +9,8 @@
 </p>
 
 ---
+
+> **版本提示：** 本 Wiki 目前仍以旧版 Windows 启动器文档为主，跨平台新架构与 Android 开发预览文档正在更新。Android 版尚未正式发布；实际支持范围以官网与对应版本发布说明为准。
 
 ## 📖 关于 SVL
 

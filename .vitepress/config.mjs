@@ -1,0 +1,33 @@
+import { defineConfig } from 'vitepress'
+export default defineConfig({
+  lang: 'zh-CN',
+  title: 'SVL Wiki',
+  description: '星露谷物语启动器使用手册',
+  cleanUrls: true,
+  router: { prefetchLinks: false },
+  rewrites: { 'README.md': 'index.md' },
+  srcExclude: ['_Sidebar.md', 'SUMMARY.md', 'node_modules/**', 'scripts/**', 'CLOUDFLARE_DEPLOYMENT.md'],
+  themeConfig: {
+    nav: [{ text: 'SVL 官网', link: 'https://svl.qzz.io/' }, { text: '下载中心', link: 'https://svl.qzz.io/download/' }, { text: 'Android', link: 'https://svl.qzz.io/android/' }, { text: '社区', link: 'https://svl.qzz.io/community/' }],
+    outline: { label: '本页目录', level: [2, 3] },
+    docFooter: { prev: '上一页', next: '下一页' },
+    darkModeSwitchLabel: '主题',
+    sidebarMenuLabel: '文档目录',
+    returnToTopLabel: '返回顶部',
+    footer: { message: 'SVL · 星露谷物语启动器', copyright: '由社区共同维护' },
+    sidebar: [
+      { text: '快速开始', items: [
+        {text:'首页',link:'/'},{text:'安装指南',link:'/docs/tutorials/Installation'},{text:'初次使用',link:'/docs/tutorials/Getting-Started'},{text:'创建游戏实例',link:'/docs/tutorials/Creating-Instance'},{text:'安装 Mod',link:'/docs/tutorials/Installing-Mods'}
+      ]},
+      { text: '功能文档', items: [
+        {text:'实例管理',link:'/docs/features/Instance-Management'},{text:'Mod 管理',link:'/docs/features/Mod-Management'},{text:'NexusMods 集成',link:'/docs/features/NexusMods-Integration'},{text:'整合包',link:'/docs/features/Modpack-Support'},{text:'下载管理',link:'/docs/features/Download-Manager'},{text:'SMAPI 管理',link:'/docs/features/SMAPI-Management'},{text:'主题',link:'/docs/features/Theming'},{text:'版本隔离',link:'/docs/features/Version-Isolation'},{text:'设置',link:'/docs/features/Settings'}
+      ]},
+      { text: '开发与贡献', items: [
+        {text:'项目结构',link:'/docs/development/Project-Structure'},{text:'技术栈',link:'/docs/development/Tech-Stack'},{text:'构建指南',link:'/docs/development/Building'},{text:'参与 Wiki',link:'/docs/community/Contributing'},{text:'资源本地化',link:'/docs/community/Localization-Contributing'}
+      ]}
+    ],
+    search: { provider: 'local' },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/panda-lsy/SVL-Wiki' }],
+    editLink: { pattern: 'https://github.com/panda-lsy/SVL-Wiki/edit/main/:path', text: '在 GitHub 编辑此页' }
+  }
+})
