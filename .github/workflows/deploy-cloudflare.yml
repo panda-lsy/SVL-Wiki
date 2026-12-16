@@ -19,6 +19,10 @@ on:
         description: "Switch production traffic after uploading the verified version"
         type: boolean
         default: false
+      rollback_drill:
+        description: "Deploy equivalent candidate, smoke-test, then exercise rollback"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -26,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,7 +42,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.SVL_AUTO_DEPLOY == 'true'))
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: wiki-production
     steps:
       - uses: actions/checkout@v4
@@ -53,6 +57,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WIKI_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           RELEASE: ${{ github.event_name == 'push' || inputs.release }}
+          DRILL: ${{ github.event_name == 'workflow_dispatch' && inputs.rollback_drill }}
+          NO_COLOR: '1'
         shell: bash
         run: |
           set -euo pipefail
@@ -64,6 +70,7 @@ jobs:
           candidate=$(sed -nE 's/^Worker Version ID: ([0-9a-f-]{36})$/\1/p' "$RUNNER_TEMP/svl-upload.log")
           [[ "$candidate" =~ ^[0-9a-f-]{36}$ ]]
           echo "Uploaded version: $candidate"
+          if [[ "$DRILL" == true && "$RELEASE" != true ]]; then echo "Drill requires release=true"; exit 1; fi
           if [[ "$RELEASE" != true ]]; then echo "Upload-only validation; production unchanged"; exit 0; fi
           current=$(w deployments list --json | jq -er 'sort_by(.created_on) | last | .versions | select(length == 1 and .[0].percentage == 100) | .[0].version_id')
           test "$current" = "$prior"
@@ -72,9 +79,21 @@ jobs:
             curl --max-time 20 --fail --retry 3 --silent --show-error https://wiki.svl.qzz.io/ -o /dev/null || return 1
             curl --max-time 20 --fail --retry 3 --silent --show-error https://wiki.svl.qzz.io/docs/tutorials/Installation -o /dev/null || return 1
           }
+          active() { w deployments list --json | jq -er 'sort_by(.created_on) | last | .versions | select(length == 1 and .[0].percentage == 100) | .[0].version_id'; }
+          rollback() {
+            test "$(active)" = "$candidate" || { echo "Concurrent deployment detected; refusing rollback"; return 1; }
+            w versions deploy "$prior@100%" --yes --message "CI smoke-test rollback"
+            test "$(active)" = "$prior"
+          }
           if ! smoke; then
-            current=$(w deployments list --json | jq -er 'sort_by(.created_on) | last | .versions | select(length == 1 and .[0].percentage == 100) | .[0].version_id')
-            if [[ "$current" == "$candidate" ]]; then w versions deploy "$prior@100%" --yes --message "CI smoke-test rollback"; fi
+            rollback
+            smoke
             exit 1
+          fi
+          if [[ "$DRILL" == true ]]; then
+            rollback
+            smoke
+            echo "Controlled rollback drill passed; original production version restored"
+            exit 0
           fi
           echo "Production smoke checks passed"
