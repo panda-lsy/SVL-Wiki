@@ -9,6 +9,10 @@
 * [创建游戏实例](docs/tutorials/Creating-Instance.md)
 * [安装 Mod](docs/tutorials/Installing-Mods.md)
 
+## Android 开发预览
+
+* [Android 开发状态与运行路径](docs/android/Overview.md)
+
 ## 功能文档
 
 * [游戏实例管理](docs/features/Instance-Management.md)

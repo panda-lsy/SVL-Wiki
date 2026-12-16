@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/icon.png" alt="SVL Logo" width="128" height="128">
+  <img src="./images/icon.png" alt="SVL Logo" width="128" height="128">
 </p>
 
 <h1 align="center">SVL Wiki</h1>
@@ -14,7 +14,7 @@
 
 **SVL (Stardew Valley Launcher)** 是星露谷物语启动器与 Mod 管理器。主线基于 **Avalonia UI + .NET 10**，支持 **Windows / Linux / macOS**。可管理游戏实例、安装与组织 Mod、对接 NexusMods / CurseForge，以及创建和分享 Modpack。
 
-> 产品站与部分页面可能仍写「仅 Windows」；以本 Wiki 修订页与 [启动器仓库 README](https://github.com/panda-lsy/SVL-StardewValleyLauncher) 为准。
+> Android 版正在开发与真机测试，尚未正式发布。查看 [Android 开发预览](./docs/android/Overview) 或 [官网下载中心](https://svl.qzz.io/download/)。
 
 ## 核心功能
 
@@ -43,7 +43,7 @@
 | | 导航 **任务** 页非空列表与选中详情（进行中/失败/Collection 进度） |
 | | SteamCMD 登录下载、Nexus 登录全流程 |
 
-官网 [svl.qzz.io](https://svl.qzz.io/) 仍可能写「仅 Windows」——**不在本 Wiki 仓**；是否改站由产品站维护者另定。Wiki 与启动器 README 以跨平台 Avalonia 为准。
+官网 [svl.qzz.io](https://svl.qzz.io/) 已更新为跨平台产品门户。
 
 | 章节 | 进度 | 状态 | 最后更新 |
 |------|------|------|----------|
@@ -72,6 +72,10 @@
 | └─[社区资源本地化](./docs/community/Localization-Contributing) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 两处贡献本地化 i 正文分流对齐 | 2026-11-04 |
 
 > **说明**：本表只反映 Wiki 是否已按 Avalonia 改过，不代表启动器功能完成度，也不要把「已修订」读成 100%。归档旧稿见 `docs/archive/`（不入 SUMMARY / 侧栏）。
+
+## Android 开发预览
+
+- [Android 开发状态与运行路径](./docs/android/Overview)
 
 ## 文档导航
 

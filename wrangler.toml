@@ -1,0 +1,8 @@
+name = "svl-wiki"
+compatibility_date = "2026-12-16"
+workers_dev = true
+routes = [{ pattern = "wiki.svl.qzz.io/*", zone_name = "svl.qzz.io" }]
+
+[assets]
+directory = ".vitepress/dist"
+html_handling = "auto-trailing-slash"
