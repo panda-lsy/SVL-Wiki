@@ -1,5 +1,6 @@
-/* SVL Website V2 design tokens, adapted to VitePress default theme. */
+/* SVL Wiki design tokens: warm parchment (light) & warm charcoal cabin (dark). */
 :root {
+  color-scheme: light;
   --vp-c-bg: #f6f3e8;
   --vp-c-bg-alt: #f0eddf;
   --vp-c-bg-soft: #fffdf5;
@@ -8,30 +9,271 @@
   --vp-c-text-2: #52634f;
   --vp-c-text-3: #6a7565;
   --vp-c-divider: #dedfcd;
-  --vp-c-gutter: #dedfcd;
+  --vp-c-gutter: #e4e2d2;
+  --vp-c-border: #d5d7c1;
   --vp-c-brand-1: #315f42;
   --vp-c-brand-2: #3e7251;
-  --vp-c-brand-3: #315f42;
-  --vp-c-brand-soft: rgba(62,114,81,.12);
-  --vp-font-family-base: 'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;
+  --vp-c-brand-3: #2a5339;
+  --vp-c-brand-soft: rgba(62, 114, 81, 0.12);
+  --vp-code-block-bg: #efebdd;
+  --vp-code-bg: rgba(49, 95, 66, 0.08);
+  --vp-code-color: #264d35;
+  --vp-custom-block-tip-border: #76a682;
+  --vp-custom-block-tip-bg: rgba(62, 114, 81, 0.08);
+  --vp-custom-block-warning-border: #d48c4f;
+  --vp-custom-block-warning-bg: rgba(207, 121, 84, 0.09);
+  --vp-nav-bg-color: rgba(246, 243, 232, 0.88);
+  --vp-local-search-bg: #fffdf5;
+  --svl-accent: #cf7954;
+  --svl-card-shadow: 0 10px 28px rgba(38, 59, 45, 0.08);
+  --svl-img-shadow: 0 14px 34px rgba(38, 59, 45, 0.12);
+  --svl-scroll-track: rgba(49, 95, 66, 0.04);
+  --svl-scroll-thumb: rgba(49, 95, 66, 0.28);
+  --svl-scroll-thumb-hover: rgba(49, 95, 66, 0.52);
+  --svl-scroll-thumb-active: #315f42;
+  --vp-font-family-base: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
 }
+
 .dark {
-  --vp-c-bg: #17211c;
-  --vp-c-bg-alt: #1c2921;
-  --vp-c-bg-soft: #222f27;
-  --vp-c-bg-elv: #222f27;
-  --vp-c-text-1: #edf0df;
-  --vp-c-text-2: #b5c0ab;
-  --vp-c-text-3: #99aa96;
-  --vp-c-divider: #3d5041;
-  --vp-c-gutter: #3d5041;
-  --vp-c-brand-1: #9acba3;
-  --vp-c-brand-2: #add7b5;
-  --vp-c-brand-3: #315f42;
-  --vp-c-brand-soft: rgba(154,203,163,.14);
+  color-scheme: dark;
+  /* Warm charcoal cabin palette, aligned with SVL Website night mode */
+  --vp-c-bg: #12100e;
+  --vp-c-bg-alt: #171411;
+  --vp-c-bg-soft: #1c1815;
+  --vp-c-bg-elv: #231e1a;
+  --vp-c-text-1: #f2ebe0;
+  --vp-c-text-2: #b6aa9a;
+  --vp-c-text-3: #8e8272;
+  --vp-c-divider: #2f2923;
+  --vp-c-gutter: #26211c;
+  --vp-c-border: #3a322a;
+  --vp-c-brand-1: #74c68d;
+  --vp-c-brand-2: #92d6a6;
+  --vp-c-brand-3: #2f784c;
+  --vp-c-brand-soft: rgba(116, 198, 141, 0.14);
+  --vp-code-block-bg: #161310;
+  --vp-code-bg: #241f1a;
+  --vp-code-color: #f0d7b0;
+  --vp-c-default-soft: rgba(182, 170, 154, 0.1);
+  --vp-custom-block-info-border: #4a4035;
+  --vp-custom-block-info-bg: rgba(182, 170, 154, 0.08);
+  --vp-custom-block-tip-border: rgba(116, 198, 141, 0.45);
+  --vp-custom-block-tip-bg: rgba(116, 198, 141, 0.1);
+  --vp-custom-block-warning-border: rgba(235, 169, 87, 0.5);
+  --vp-custom-block-warning-bg: rgba(235, 169, 87, 0.1);
+  --vp-custom-block-danger-border: rgba(230, 118, 99, 0.5);
+  --vp-custom-block-danger-bg: rgba(230, 118, 99, 0.1);
+  --vp-nav-bg-color: rgba(18, 16, 14, 0.86);
+  --vp-local-search-bg: #1c1815;
+  --svl-accent: #eba957;
+  --svl-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --svl-img-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+  --svl-scroll-track: rgba(255, 240, 214, 0.03);
+  --svl-scroll-thumb: rgba(182, 170, 154, 0.26);
+  --svl-scroll-thumb-hover: rgba(116, 198, 141, 0.54);
+  --svl-scroll-thumb-active: #eba957;
 }
-.VPNavBarTitle .title { font-weight: 800; letter-spacing:.02em; }
-.VPDoc .vp-doc h1 { letter-spacing: -.02em; }
-.vp-doc a { text-underline-offset: .2em; }
-:focus-visible { outline: 2px solid #df9a60; outline-offset: 3px; }
-@media(prefers-reduced-motion:reduce) { *,*::before,*::after {scroll-behavior:auto!important;transition-duration:.01ms!important;} }
+
+/* Frosted navigation bar & warm cabin dark surfaces */
+.VPNavBar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .VPNavBar:not(.top) .content-body,
+.dark .VPNavBar.has-sidebar .content-body {
+  background-color: rgba(18, 16, 14, 0.86);
+}
+
+.dark .VPSidebar {
+  background-color: #15120f;
+  border-right: 1px solid #26211c;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.VPNavBarTitle .logo {
+  border-radius: 7px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* Refined typography */
+.VPDoc .vp-doc h1 {
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.vp-doc h2 {
+  border-top-color: var(--vp-c-divider);
+}
+
+.vp-doc a {
+  text-underline-offset: 0.22em;
+}
+
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 0.85rem 1.1rem;
+  color: var(--vp-c-text-2);
+}
+
+.dark .vp-doc blockquote {
+  background: #1a1613;
+  border-left-color: var(--svl-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 214, 0.04);
+}
+
+/* Code blocks & inline code */
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+
+.vp-doc :not(pre) > code {
+  border: 1px solid color-mix(in srgb, var(--vp-c-divider) 85%, transparent);
+  font-weight: 500;
+}
+
+/* Tables */
+.vp-doc table {
+  border-radius: 10px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: color-mix(in srgb, var(--vp-c-bg-alt) 55%, transparent);
+}
+
+.dark .vp-doc th {
+  background-color: #211c18;
+  color: #f2ebe0;
+}
+
+.dark .vp-doc tr:nth-child(2n) {
+  background-color: rgba(255, 240, 214, 0.025);
+}
+
+/* Screenshot & figure presentation (exclude badges & centered brand logo) */
+.vp-doc img:not([src*='shields.io']):not(.svl-badge) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: var(--svl-img-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vp-doc p[align='center'] img {
+  box-shadow: none;
+  border: none;
+  border-radius: 22px;
+}
+
+.dark .vp-doc img:not([src*='shields.io']):not(.svl-badge):not([src*='icon.png']) {
+  filter: brightness(0.95) contrast(1.02);
+}
+
+/* Caption styling directly following a standalone image paragraph */
+.vp-doc p:has(> img) + p > em:only-child {
+  display: block;
+  text-align: center;
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-3);
+  margin-top: -0.45rem;
+}
+
+/* Sidebar active item polish */
+.VPSidebarItem.is-active > .item .link > .text {
+  font-weight: 700;
+}
+
+.dark .VPFeature,
+.dark .VPSearchBox,
+.dark .VPDocFooter .pager-link {
+  background-color: #1a1613;
+  border-color: #2f2923;
+}
+
+.dark .VPDocFooter .pager-link:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* Custom sleek pill scrollbar (Firefox + Chromium/Edge/Safari) */
+html,
+.VPSidebar,
+.VPDocAside,
+.vp-doc div[class*='language-'] pre,
+.vp-doc table {
+  scrollbar-width: thin;
+  scrollbar-color: var(--svl-scroll-thumb) var(--svl-scroll-track);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--svl-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--svl-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--svl-scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--svl-scroll-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Slimmer scrollbars for sidebar, outline, and code blocks */
+.VPSidebar::-webkit-scrollbar,
+.VPDocAside::-webkit-scrollbar,
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.VPSidebar::-webkit-scrollbar-thumb,
+.VPDocAside::-webkit-scrollbar-thumb,
+.vp-doc div[class*='language-'] pre::-webkit-scrollbar-thumb {
+  border: 1.5px solid transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--svl-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

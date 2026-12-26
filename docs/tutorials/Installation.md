@@ -1,102 +1,64 @@
 # 安装指南
 
-本指南说明如何下载并安装跨平台版 SVL（Avalonia / .NET 10）。
+本指南帮助你下载并安装跨平台版 SVL（**Avalonia / .NET 10**），覆盖 Windows、Linux 与 macOS。
 
-> **版本说明（2026-11-04 核对 API）**  
-> - GitHub **Latest**（非预发布）仍为旧 WPF 线 `v1.1.8.6`。  
-> - 跨平台 Avalonia 包在 **Pre-release** `v1.2.0.0`（标题「新架构预览版」）。下载时选该标签，勿把旧版 `SVL.Desktop_v1.1.x_*.exe` 当主安装方式。  
-> - Gitee 镜像 `mc_shengxia/SVL-StardewValleyLauncher` 已发布同标签 `v1.2.0.0`（含 Linux/macOS/Windows 与 DEB 等资源）。  
-> 来源：GitHub / Gitee Releases API、启动器仓库 `README.md`。
+![SVL 桌面版主界面（Linux · v1.2.0.0）](./image/avalonia/main.png)
 
-## 目录
+*安装完成并首次启动后的 SVL 主界面*
 
-- [系统要求](#系统要求)
-- [包体类型](#包体类型)
-- [推荐下载（v1.2.0.0 矩阵）](#推荐下载v1200-矩阵)
-- [安装步骤](#安装步骤)
-- [校验 SHA256](#校验-sha256)
-- [旧版 EXE / 更新器兼容](#旧版-exe--更新器兼容)
-- [常见问题](#常见问题)
+> **版本提示：** 下载时请选择跨平台新架构的 **Pre-release** 版本（如 `v1.2.0.0`「新架构预览版」）。GitHub 的 `Latest` 标签若仍指向旧版 WPF `v1.1.8.6`，请勿将其作为新架构安装包。Gitee 镜像已同步发布对应版本资源。
 
 ## 系统要求
 
 | 项目 | 要求 |
-|------|------|
+| --- | --- |
 | 操作系统 | Windows 10/11；Linux x64（建议 XDG 桌面环境）；macOS 14+ |
-| 运行时 | **自包含包**：无需本机安装 .NET；**轻量包**（文件名含 `requires_dotnet10`）：需对应架构的 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
-| 游戏 | Stardew Valley（Steam / GOG 等；路径可由启动器检测或手动指定） |
-| 磁盘 | 启动器约数十到上百 MB（自包含更大）+ 游戏与 Mod 空间 |
+| 运行环境 | **自包含包**开箱即用；**轻量包**（文件名含 `requires_dotnet10`）需安装对应架构的 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| 游戏本体 | 《星露谷物语》（Steam / GOG 等，可由启动器自动探测或手动指定） |
+| 磁盘空间 | 启动器本体约数十至上百 MB，另需预留游戏与 Mod 空间 |
 
-> 旧文档中的 Windows 7 / .NET Framework 4.8 **不再适用于** Avalonia 主线。
+## 如何选择包体类型
 
-## 包体类型
+| 类型 | 文件名特征 | 适用场景 |
+| --- | --- | --- |
+| **自包含版（推荐）** | **不含** `requires_dotnet10` | 内置 .NET 运行时，开箱即用，不确定时优先选它 |
+| **轻量版** | 包含 `requires_dotnet10` | 体积更小，目标电脑需预先安装同架构 .NET 10 Runtime |
+| **Release / Debug** | 文件名含 `release` / `debug` | 日常使用选 `release`；排障反馈时可按指引使用 `debug` |
 
-| 类型 | 识别方式 | 说明 |
-|------|----------|------|
-| 自包含（推荐不确定时选这个） | 文件名**不含** `requires_dotnet10` | 自带运行时，体积更大 |
-| 轻量 | 文件名含 `requires_dotnet10` | 体积小；目标机需已装同架构 .NET 10 Runtime；**不能**当作旧版更新器的直接更新文件 |
-| Release / Debug | 资源名含 `release` / `debug`，或 DEB 的 `debug` 段 | Debug 便于排障；日常请用 Release |
+## 推荐下载方式
 
-发布页还会附带 `SHA256SUMS.txt`、`update.txt` 等辅助文件。
+前往 [官网下载中心](https://svl.qzz.io/download/) 可自动识别系统并筛选对应包体，也可直接访问发布页：
 
-## 推荐下载（v1.2.0.0 矩阵）
+- **GitHub Releases**：[github.com/panda-lsy/SVL-StardewValleyLauncher/releases](https://github.com/panda-lsy/SVL-StardewValleyLauncher/releases)
+- **Gitee 镜像（国内加速）**：[gitee.com/mc_shengxia/SVL-StardewValleyLauncher/releases](https://gitee.com/mc_shengxia/SVL-StardewValleyLauncher/releases)
 
-以 [v1.2.0.0](https://github.com/panda-lsy/SVL-StardewValleyLauncher/releases/tag/v1.2.0.0) 为例（Pre-release）。日常优先 **Release + 自包含**。
+| 平台 | 推荐安装包示例（以 `v1.2.0.0` 为例） | 安装与启动方式 |
+| --- | --- | --- |
+| **Windows x64** | `SVL_v1.2.0.0_release_Windows_x64.zip` | 解压到任意目录后运行 `SVL.Avalonia.exe` |
+| **Linux x64（DEB）** | `svl-launcher_1.2.0.0_amd64.deb` | 执行 `sudo apt install ./svl-launcher_1.2.0.0_amd64.deb`，从应用菜单启动 |
+| **Linux x64（免安装）** | `SVL_v1.2.0.0_release_Linux_x64.zip` | 解压后进入目录执行 `sh run-svl.sh` |
+| **macOS（Apple Silicon）** | `SVL_v1.2.0.0_release_macOS_arm64.dmg` | 打开 DMG，将应用拖入 `Applications` 文件夹 |
+| **macOS（Intel）** | `SVL_v1.2.0.0_release_macOS_x64.dmg` | 打开 DMG，将应用拖入 `Applications` 文件夹 |
 
-### Windows x64
+> **macOS 提示：** 当前预览版安装包尚未经过 Apple 公证（使用临时 ad-hoc 签名），首次打开若被系统拦截，请在「系统设置 → 隐私与安全性」中点击允许打开。Apple Silicon 设备运行 Intel 版 SteamCMD 时需安装 Rosetta 2。
 
-| 场景 | 资源名示例 | 用法 |
-|------|------------|------|
-| 日常（自包含） | `SVL_v1.2.0.0_release_Windows_x64.zip` | 解压后运行 `SVL.Avalonia.exe` |
-| 轻量 | `SVL_v1.2.0.0_release_Windows_x64_requires_dotnet10.zip` | 先装 .NET 10 Runtime，再解压运行 |
-| Debug | `SVL_v1.2.0.0_debug_Windows_x64_requires_dotnet10.zip` 等 | 排障用；以发布页实际资源为准 |
-
-### Linux x64
-
-| 场景 | 资源名示例 | 用法 |
-|------|------------|------|
-| DEB 自包含 | `svl-launcher_1.2.0.0_amd64.deb` | `sudo apt install ./svl-launcher_1.2.0.0_amd64.deb`，或用图形安装器；之后可从应用菜单启动 |
-| DEB 轻量 | `svl-launcher_1.2.0.0_amd64_requires_dotnet10.deb` | 需软件源提供 `dotnet-runtime-10.0`（与自包含 DEB **同名包**，装其一即可） |
-| ZIP 免安装 | `SVL_v1.2.0.0_release_Linux_x64.zip` | 解压后执行 `sh run-svl.sh` |
-| ZIP 轻量 | `SVL_v1.2.0.0_release_Linux_x64_requires_dotnet10.zip` | 同上，且需本机 .NET 10 Runtime |
-
-发布页上可能还有无扩展名的同名产物（CI 工件形态）；**用户安装请优先 ZIP / DEB**。
-
-### macOS
-
-| 场景 | 资源名示例 | 用法 |
-|------|------------|------|
-| Apple 芯片自包含 | `SVL_v1.2.0.0_release_macOS_arm64.dmg` | 打开 DMG，拖入 Applications |
-| Intel 自包含 | `SVL_v1.2.0.0_release_macOS_x64.dmg` | 同上 |
-| 轻量 | 文件名含 `requires_dotnet10` 的对应 DMG | 需先装对应架构 .NET 10 Runtime |
-
-> 正式分发签名 / 公证：启动器 README / 发布稿写明当前为 **临时 ad-hoc 签名**，正式分发仍需 Developer ID + Apple 公证。预发布说明：「首次打开可能需要在系统设置中允许」；Apple Silicon 上跑 Intel SteamCMD 需 **Rosetta 2**。系统「隐私与安全性」具体按钮文案因 macOS 版本而异，以本机提示为准。来源：启动器 `README.md`、`docs/release/v1.2.0.0-预发布草稿.md`。
-
-### 下载源
-
-| 源 | 地址 |
-|----|------|
-| GitHub（主） | [Releases](https://github.com/panda-lsy/SVL-StardewValleyLauncher/releases) |
-| Gitee（镜像，**已同步** `v1.2.0.0` 资源，与 GitHub 同批约 31 个附件） | [Releases](https://gitee.com/mc_shengxia/SVL-StardewValleyLauncher/releases/tag/v1.2.0.0) |
-
-## 安装步骤
+## 分平台安装步骤
 
 ### Windows
 
-1. 下载对应 ZIP（优先 `release_Windows_x64.zip`）。
-2. 解压到任意目录（勿只保留嵌套损坏的半包）。
-3. 运行 `SVL.Avalonia.exe`。
-4. 可选：为该 EXE 创建快捷方式。
+1. 下载 `SVL_v*_release_Windows_x64.zip`。
+2. 完整解压到一个固定目录（建议避免放在系统受保护目录）。
+3. 双击运行 `SVL.Avalonia.exe`，按需为其创建桌面或开始菜单快捷方式。
 
-### Linux（DEB）
+### Linux
+
+**方式一：DEB 安装包（Ubuntu / Debian 等推荐）**
 
 ```bash
 sudo apt install ./svl-launcher_1.2.0.0_amd64.deb
 ```
 
-安装后从应用菜单启动 SVL。
-
-### Linux（ZIP）
+**方式二：免安装 ZIP**
 
 ```bash
 unzip SVL_v1.2.0.0_release_Linux_x64.zip -d svl
@@ -104,120 +66,71 @@ cd svl
 sh run-svl.sh
 ```
 
-`run-svl.sh` 会处理可执行权限并转发参数。来源：启动器 `README.md`。
+`run-svl.sh` 会自动处理可执行权限并转发命令行参数。
 
 ### macOS
 
-1. 打开对应架构的 `.dmg`。
-2. 将 `Stardew Valley Launcher.app` 拖到 Applications。
-3. 从启动台 / Applications 打开。
+1. 打开与芯片架构对应的 `.dmg` 文件。
+2. 将 `Stardew Valley Launcher.app` 拖入 `Applications`。
+3. 从启动台或应用程序目录启动（首次启动需按系统提示允许运行）。
 
-### 配置与数据目录（参考）
+## 校验文件完整性（可选）
 
-新版用户数据目录基于 `Environment.SpecialFolder.LocalApplicationData` 下的 `SVL/Avalonia/`（例如 `settings.json`、日志等）。常见对应关系：
-
-| 系统 | 典型路径 |
-|------|----------|
-| Windows | `%LOCALAPPDATA%\SVL\Avalonia\` |
-| Linux | `~/.local/share/SVL/Avalonia/`（若设置了 `XDG_DATA_HOME` 则相对该目录） |
-| macOS | `~/Library/Application Support/SVL/Avalonia/` |
-
-来源：`SVL.Avalonia/Services/AppUserSettingsStore.cs`、`App.axaml.cs`。若本机路径不同，以实际文件夹为准。
-
-首次启动会尝试迁移旧版配置与实例列表；旧文件保留，游戏本体与 Mod 不会因迁移被移动。来源：启动器 `README.md`。
-
-### NXM 协议
-
-SVL 支持关联 `nxm://`，以便从 NexusMods 一键下载。实现见 `NxmProtocolRegistrationService`（Windows HKCU、`LinuxNxmProtocolRegistration` 写 `svl-avalonia-nxm.desktop` + mimeapps、macOS 专用路径）。
-
-Avalonia **没有**旧 WPF 式「首次启动是否关联」弹窗。改为：
-
-1. 设置项 **「启动时尝试注册 NXM 协议」**（默认随 `RegisterNxmProtocolOnStartup`；启动时静默 `TryRegister`，失败不阻塞）。
-2. 设置 → **下载设置** → NXM 卡片可看状态，并点 **「重新注册 NXM 协议」**。
-
-Linux 处理器桌面文件 ID：`svl-avalonia-nxm.desktop`（`x-scheme-handler/nxm`）。
-
-<p align="center">
-  <a href="nxm://test/link">
-    <img src="https://img.shields.io/badge/🧪_测试_NXM_协议-Click_Here-blue?style=for-the-badge" alt="测试 NXM 协议">
-  </a>
-</p>
-
-> 测试链接仅验证协议是否被接管，不会下载真实 Mod。
-
-## 校验 SHA256
-
-发布页提供 `SHA256SUMS.txt`。下载后建议核对：
+发布页提供 `SHA256SUMS.txt`，下载后可比对哈希确认文件未被损坏或篡改：
 
 ```bash
-# Linux / macOS 示例
+# Linux / macOS
 sha256sum -c SHA256SUMS.txt
-# 或只核你下载的那一个文件名
 ```
 
 ```powershell
-# Windows PowerShell 示例
+# Windows PowerShell
 Get-FileHash .\SVL_v1.2.0.0_release_Windows_x64.zip -Algorithm SHA256
-# 与 SHA256SUMS.txt 中对应行比对
 ```
 
-## 旧版 EXE / 更新器兼容
+## 数据目录与旧版迁移
 
-下列资源**不是**新用户的主安装路径：
+SVL 跨平台版将配置、实例列表与日志存放在系统标准用户数据目录中：
 
-| 资源 | 用途 |
-|------|------|
-| `SVL.Desktop_v{版本}_Release.exe` / `_Debug.exe` | 自包含构建额外产出的**单文件 EXE**。旧版更新器要求发布资产是真正的单文件 EXE，不能把 ZIP 改名为 EXE。需要给旧版在线更新用时，仍须把该 EXE 挂到 Release 资产上。 |
-| `SVL_v{版本}_Windows_x64_requires_dotnet10.exe` / `_diagnostic.exe` | 轻量 / 诊断向单文件；**日常新装优先 ZIP/DEB/DMG**，勿与自包含 Desktop EXE 混淆 |
-| 无扩展名的 `SVL_v*_Linux_x64`（及 debug 变体） | 与 ZIP 并列的可执行文件资产；Linux 也可直接下载后 `chmod +x` 运行 |
-| 名称含 `requires_dotnet10` 的轻量包 | **不能**作为旧版的直接更新文件。 |
-
-新版会识别当前包体类型，检查更新时只选**同类型**安装包；Windows 支持应用内替换，macOS / Linux 当前需到发布页手动安装。无法识别或没有同类型文件时，会提示手动选择，不会自动换类型。来源：启动器 `README.md`。
-
-
-## 配置与日志目录
-
-Avalonia 用户数据目录（`LocalApplicationData/SVL/Avalonia/`）：
-
-| 平台 | 路径 |
-|------|------|
-| Windows | `%LocalAppData%\SVL\Avalonia\` |
-| Linux | `~/.local/share/SVL/Avalonia/` |
+| 系统 | 默认路径 |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\SVL\Avalonia\` |
+| Linux | `~/.local/share/SVL/Avalonia/`（遵循 `XDG_DATA_HOME`） |
 | macOS | `~/Library/Application Support/SVL/Avalonia/` |
 
-常见文件：`settings.json`、`instances-registry.json`、`instance-launch-settings.json`。详见 [设置与配置](../features/Settings)。
+首次启动时会自动尝试迁移旧版配置与实例记录；原有文件会保留，游戏本体与 Mod 不会被移动。
+
+## NXM 协议关联
+
+关联 `nxm://` 协议后，可在浏览器打开 NexusMods 页面时直接唤起 SVL 下载 Mod：
+
+1. 启动器默认会在启动时尝试静默注册 NXM 协议。
+2. 如需手动重新关联，请前往 **设置 → 下载设置 → NXM 协议**，点击 **重新注册 NXM 协议**。
+
+<p align="center">
+  <a href="nxm://test/link">
+    <img src="https://img.shields.io/badge/测试_NXM_协议-Click_Here-315f42?style=for-the-badge" alt="测试 NXM 协议">
+  </a>
+</p>
+
+*点击测试链接仅用于检查浏览器是否能正确唤起 SVL，不会下载任何文件。*
 
 ## 常见问题
 
+### 轻量包无法启动或提示缺少运行时
+
+请安装与系统及包体架构一致的 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)，或直接改用文件名不含 `requires_dotnet10` 的自包含包。
+
+### 如何更新到新版本？
+
+SVL 会按当前包体类型检查对应更新（Windows 支持应用内替换，macOS 与 Linux 目前需前往发布页手动下载安装）。注意：轻量包与自包含包不能互相直接覆盖更新。
+
 ### 如何关闭匿名活跃统计？
 
-设置页无开关。启动前设置环境变量 `SVL_DISABLE_ANON_TELEMETRY=1`（或 `true`）。详见 [设置与配置 · 匿名活跃统计](../features/Settings#匿名活跃统计)。
-
-
-### Q: 轻量包打不开 / 提示缺运行时
-
-**A:** 安装与系统架构一致的 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)，或改下自包含包。
-
-### Q: 我只看到 `SVL.Desktop_….exe`，没有 ZIP/DMG/DEB？
-
-**A:** 确认打开的是 Avalonia 预发布标签（如 `v1.2.0.0`），而不是仅含旧 WPF 资产的 Latest。新用户请用 ZIP / DEB / DMG。
-
-### Q: 如何更新？
-
-**A:**
-
-1. 应用内检查更新（同包体类型）。
-2. 或手动下载同类型新包覆盖 / 重装（macOS、Linux 当前更偏手动）。
-3. 从旧 WPF 升到 Avalonia：首次启动会迁移配置；更新通道与 EXE 兼容说明见上一节。
-
-### Q: macOS 提示无法打开未验证的开发者？
-
-**A:** 与 ad-hoc 签名、未公证有关。按系统「隐私与安全性」提示允许打开，或等待正式 Developer ID / 公证包。发布说明亦提示首次打开可能需在系统设置中允许（见上文 macOS 节）。
-
----
+默认每天最多上报一次匿名安装标识与版本号（不包含用户名或游戏路径）。如需关闭，可在启动 SVL 前设置环境变量 `SVL_DISABLE_ANON_TELEMETRY=1`。详见 [设置与配置](../features/Settings#匿名活跃统计)。
 
 ## 下一步
 
-- [初次使用指南](./Getting-Started)
+- [初次使用](./Getting-Started)
 - [创建游戏实例](./Creating-Instance)
 - [安装 Mod](./Installing-Mods)

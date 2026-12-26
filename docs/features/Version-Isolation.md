@@ -1,113 +1,62 @@
 # 版本隔离
 
-版本隔离让同一份游戏 **Base** 下可并存多套独立 Mods / SMAPI 运行时，而**存档仍走系统默认目录**（各实例共享）。
+版本隔离让同一份《星露谷物语》**Base（原版游戏目录）** 下可以并存多套互不干扰的 `Mods` 与 SMAPI 环境，同时避免重复复制庞大的原版资源文件。
 
-依据：`InstanceIsolationService`、`InstanceRuntimePathResolver`、CHANGELOG **[1.1.8.2]**。
+![版本选择页：Base 与 Versions 分组](../tutorials/image/avalonia/instances.png)
 
-## 目录
+*在版本选择页中，左侧管理 Base 路径，右侧清晰区分 Base 与各隔离实例*
 
-- [结论先看](#结论先看)
-- [什么是版本隔离](#什么是版本隔离)
-- [目录布局](#目录布局)
-- [隔离范围](#隔离范围)
-- [还有没有「启用隔离」开关？](#还有没有启用隔离开关)
-- [与旧 Wiki 的矛盾](#与旧-wiki-的矛盾)
-- [删除隔离实例](#删除隔离实例)
+## 一眼看懂隔离范围
 
-## 结论先看
+| 内容 | 是否按实例隔离 | 说明 |
+| --- | --- | --- |
+| **Mods** | **是** | 每个实例独立存放在 `Base/versions/<实例名>/Mods/` |
+| **SMAPI 运行时** | **是** | 每个隔离实例可安装不同的 SMAPI 版本 |
+| **Android 启动预设** | **是** | 保存在实例目录下的 `svl-pc-display.json`（未修改时继承全局默认） |
+| **游戏原版 Content** | 共享 | 通过链接或共用 Base 目录，节省磁盘空间 |
+| **游戏存档** | **否（共享）** | 统一使用系统默认存档目录 |
+| **启动器全局设置** | 否 | 保存在系统用户数据目录的 `settings.json` |
 
-| 问题 | 答案 |
-|------|------|
-| Mods 是否按实例分开？ | **是**（`Base/versions/<实例名>/Mods`） |
-| 存档是否按实例分开？ | **否**（系统默认存档路径；可在概览打开存档文件夹） |
-| 版本设置里能否开关隔离？ | **否**（1.1.8.2 已移除开关与开关触发的初始化） |
-| Base 能否变成隔离实例？ | **Base 默认不可隔离**；装 SMAPI / 整合包时写入 `versions` 目录 |
+> **没有「启用隔离」开关：** SVL 在安装 SMAPI 或导入整合包时**默认创建隔离实例**并写入 `versions/` 目录，不需要手动切换隔离开关。
 
-## 什么是版本隔离
-
-在 Base（Steam/GOG 等安装的原版目录）旁生成：
+## 目录结构示意
 
 ```text
-<Base>/
+Stardew Valley/                  # Base（原版安装目录）
+├── Content/                     # 共享原版资源
+├── Stardew Valley.exe / .dll    # 游戏核心文件
 └── versions/
-    └── <实例名>/
-        ├── Mods/          # 该实例独立 Mods
-        ├── logs/          # 实例日志（若已创建）
-        ├── Content/       # 常为指向 Base Content 的链接（旧/兼容布局）
-        └── … SMAPI 与游戏运行文件（布局因版本而异）
+    ├── 日常原版增强/
+    │   ├── Mods/                # 该实例独立的 Mods
+    │   ├── StardewModdingAPI... # 该实例独立的 SMAPI
+    │   └── logs/
+    └── 大型整合包/
+        ├── Mods/
+        ├── StardewModdingAPI...
+        └── svl-pc-display.json  # Android 端独立启动预设（可选）
 ```
 
-运行目录解析：
+> 为了避免嵌套错误，在任意隔离实例上导入新整合包时，SVL 会自动识别其所属的 Base 路径，并始终将新实例创建在 `Base/versions/` 下。
 
-- **新布局**：直接用 `versions/<名>`
-- **旧布局**：若存在有效的 `versions/<名>/game`，则用该子目录
+## 存档位置说明
 
-解析逻辑见 `InstanceRuntimePathResolver`：
+所有实例共享系统默认存档目录，你可以在 **版本设置 → 概览 → 存档文件夹** 一键打开：
 
-- `Resolve(versionRoot)`：若 `versions/<名>/game` 含游戏标记文件则用旧布局，否则用 `versions/<名>` 本身。
-- `ResolveBasePath(path)`：从候选路径向上找到 `versions` 的父目录作为 Base；**安装整合包时必须追加到 Base/versions，禁止在实例目录下再套一层 versions**。
-- 游戏标记示例：`Stardew Valley.dll` / `Stardew Valley.exe` / `StardewValley` / `Stardew Valley.app` 等。
+| 系统 | 默认存档路径 |
+| --- | --- |
+| **Windows** | `%AppData%\StardewValley\Saves` |
+| **Linux** | `~/.config/StardewValley/Saves` |
+| **macOS** | `~/Library/Application Support/StardewValley/Saves` |
 
-> Core `InstanceIsolationService` 注释里还有 `instances/<名>/versions` 说法；**Avalonia 日常路径以 Base 下 `versions/<名>` 为准**（与 CHANGELOG / 安装流程一致）。扫描时可能兼容旧 `versions/<名>/game`。
-
-## 目录布局
-
-示意（简化）：
-
-```text
-Stardew Valley/                 # Base
-├── Content/
-├── Stardew Valley.exe / …      # 平台相关可执行文件
-└── versions/
-    ├── 农场整合/
-    │   └── Mods/
-    └── 测试包/
-        └── Mods/
-```
-
-Content 等大资源尽量通过链接/共用，避免每实例整盘复制（具体是否 junction/symlink 取决于平台与安装路径）。
-
-## 隔离范围
-
-| 内容 | 是否隔离 | 说明 |
-|------|----------|------|
-| **Mods** | 是 | `GetIsolatedModsPath` → `versions/<名>/Mods` |
-| **SMAPI 运行时（隔离实例）** | 是 | 安装到该版本目录；Base 也可装 SMAPI，语义不同 |
-| **存档** | 否 | `SaveFolderPath` = `SpecialFolder.ApplicationData` + `StardewValley/Saves`（各实例共用） |
-| **游戏 Content** | 共用 | 链接或共用 Base Content |
-| **启动器全局设置** | 否 | `settings.json` |
-
-## 还有没有「启用隔离」开关？
-
-**没有（自 1.1.8.2）。**
-
-CHANGELOG：
-
-> 移除「版本隔离」开关及该开关触发的隔离初始化流程  
-> Base 实例默认不可隔离；SMAPI 安装流程保持默认写入 `versions` 目录
-
-因此：
-
-- 不要再写「勾选启用版本隔离」类步骤。
-- 新建带 SMAPI 的实例 / 导入整合包 → **默认落在隔离目录**。
-- 数据模型里可能仍有 `EnableIsolation` 字段（迁移/扫描用），**UI 不再提供开关**。
-
-## 与旧 Wiki 的矛盾
-
-| 旧表述 | 应改为 |
-|--------|--------|
-| 「独立存档」为默认卖点 | **存档共享**；Mods 独立 |
-| 「进入设置 → 启用实例隔离」 | **无此开关** |
-| 可隔离「SMAPI 配置 / prefs」成套勾选表 | **无此勾选表**。实例 Mods 在 `versions/<名>/Mods`；概览 **存档文件夹** 打开共享路径 `ApplicationData/StardewValley/Saves`（Windows `%AppData%\StardewValley\Saves`；Linux 常见 `~/.config/StardewValley/Saves`；macOS `~/Library/Application Support/StardewValley/Saves`） |
-| Creating-Instance 写共享存档，本页写独立存档 | **以本页 + 源码为准：存档共享** |
+> 切换不同 Mod 数量的实例加载同一个存档时，请留意内容型 Mod 差异可能导致的兼容风险，重要存档建议定期备份。
 
 ## 删除隔离实例
 
-版本设置 → **概览** → **「删除当前版本」**（Base 不可删，仅可卸载 Base 上的 SMAPI）。确认标题「确认删除版本」；正文含路径并说明目录会移入系统回收站。成功状态常见：「当前版本已删除，已切换到 Base 版本」/「当前版本已移除，正在后台清理目录，已切换到 Base 版本」/「当前版本已移除，图标文件仍被占用，已安排重启后清理，已切换到 Base 版本」。
+在 **版本设置 → 概览 → 高级管理** 中点击 **删除当前版本**：
 
-删除会清理版本目录（含 Mods）；**不会删 Base 本体**。操作前请自行备份。若目录被占用，启动器可能先把待删目录改名为 `versions/.svl-delete-*`，由 `DeferredVersionDirectoryCleanup` 在后续启动扫描并移入回收站（只处理该前缀的直接子目录，并先拆除 game junction，避免误删 Base）。
-
----
+- 仅将当前 `versions/<实例名>` 目录移入系统回收站，**不会删除 Base 游戏本体与系统存档**。
+- 如果目录内有文件暂时被占用，SVL 会先将其标记为待清理并在后台或下次启动时自动移入回收站。
+- Base 实例本身不能通过此按钮删除；若 Base 上装有 SMAPI，可使用 **卸载 Base SMAPI** 移除加载器并保留 `Mods`。
 
 ## 相关文档
 

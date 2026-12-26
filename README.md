@@ -1,151 +1,95 @@
 <p align="center">
-  <img src="./images/icon.png" alt="SVL Logo" width="128" height="128">
+  <img src="./images/icon.png" alt="SVL Logo" width="112" height="112">
 </p>
 
 <h1 align="center">SVL Wiki</h1>
 
 <p align="center">
-  <b>Stardew Valley Launcher · 星露谷物语启动器文档</b>
+  <b>Stardew Valley Launcher · 星露谷物语跨平台启动器使用手册</b>
+</p>
+
+<p align="center">
+  <a href="https://svl.qzz.io/">官方网站</a> ·
+  <a href="https://svl.qzz.io/download/">下载中心</a> ·
+  <a href="./docs/android/Overview">Android 预览</a> ·
+  <a href="https://github.com/panda-lsy/SVL-StardewValleyLauncher/issues">问题反馈</a>
 </p>
 
 ---
 
 ## 关于 SVL
 
-**SVL (Stardew Valley Launcher)** 是星露谷物语启动器与 Mod 管理器。主线基于 **Avalonia UI + .NET 10**，支持 **Windows / Linux / macOS**。可管理游戏实例、安装与组织 Mod、对接 NexusMods / CurseForge，以及创建和分享 Modpack。
+**SVL（Stardew Valley Launcher）** 是一款开源的《星露谷物语》启动器与 Mod 管理器。桌面端基于 **Avalonia UI + .NET 10** 构建，支持 **Windows、macOS 与 Linux**；帮助你轻松管理多套游戏实例、一键安装 SMAPI 与 Mod、对接 NexusMods / CurseForge，以及导入导出整合包。
 
-> Android 版正在开发与真机测试，尚未正式发布。查看 [Android 开发预览](./docs/android/Overview) 或 [官网下载中心](https://svl.qzz.io/download/)。
+![SVL 桌面版主界面（Linux · v1.2.0.0）](./docs/tutorials/image/avalonia/main.png)
+
+*SVL 桌面端主界面（暖羊皮纸风格）*
+
+> **Android 开发预览提示：** Android 版目前处于开发与真机测试阶段，**尚未正式发布**。已实现横屏启动器、按版本独立的启动设置、FCL 风格虚拟键盘与鼠标键、游戏内 FPS / 分辨率悬浮菜单及手柄兼容，详情请参阅 [Android 开发状态与使用指引](./docs/android/Overview)。
+
+![SVL Android 横屏启动器开发预览](./docs/android/image/launcher-home.png)
+
+*Android 开发预览横屏启动器（实机截图）*
 
 ## 核心功能
 
-| 功能 | 描述 |
-|------|------|
-| 游戏启动 | 多实例、SMAPI 安装与版本隔离 |
-| Mod 管理 | 启用/禁用、更新检测、依赖与冲突 |
-| NexusMods / CurseForge | 搜索、登录、下载；Nexus 支持 `nxm://` |
-| Modpack | 创建/导入；兼容多种整合包格式 |
-| 下载管理 | 多任务队列与进度 |
-| 主题 | 深色/浅色等（Fluent 主题体系） |
+| 功能 | 说明 |
+| --- | --- |
+| **多实例启动** | 自动探测或手动添加游戏目录，在原版、SMAPI 与不同整合包之间一键切换 |
+| **版本隔离** | 每个实例拥有独立的 `versions/<实例名>/Mods` 目录，共用同一份原版 `Content` 与系统存档 |
+| **Mod 管理** | 启用 / 禁用、高级语法搜索、自定义标签、更新检测、冲突提示、汉化检测与备份恢复 |
+| **NexusMods & CurseForge** | 搜索浏览、OAuth 登录、API 额度查看、`nxm://` 协议回调与浏览器下载回退 |
+| **整合包支持** | 导入与导出 SVL 清单包、兼容 CurseForge（`.zip` / `.cfmodpack`）与 Nexus Collection |
+| **下载与任务队列** | 多任务并发、多线程分片下载、缓存复用、代理配置与中断重试 |
+| **主题与个性化** | 浅色 / 深色 / 跟随系统、7 套配色方案、自定义强调色、透明背景与星露谷风格指针 |
+| **Android 预览特性** | 渲染分辨率缩放（50%–100%）、高刷/垂直同步控制、Sodium 风格 FPS 浮窗、FCL 虚拟键盘与手柄兼容 |
 
-## 文档开发进度
+## 阅读推荐路线
 
-> 正文页均已按 Avalonia / .NET 10 修订；标注「已修订」只表示文档对齐过，**不是**功能 100% 完工。**一切以启动器实机与源码为准。**  
-> 新截图目录：`docs/tutorials/image/avalonia/`（标注 Linux · v1.2.0.0）。详见下方「截图与实机缺口」。
+### 新手玩家
 
-### 截图与实机缺口
+1. [安装指南](./docs/tutorials/Installation) — 下载并安装 Windows / macOS / Linux 版本
+2. [初次使用](./docs/tutorials/Getting-Started) — 添加游戏目录、创建首个 SMAPI 实例并启动游戏
+3. [创建游戏实例](./docs/tutorials/Creating-Instance) — 从 SMAPI、整合包或本地压缩包新建隔离实例
+4. [安装 Mod](./docs/tutorials/Installing-Mods) — 搜索下载、拖放安装与本地导入 Mod
 
-本批截图在**无本机 Stardew Valley Base** 的环境下拍摄（见 `docs/tutorials/image/avalonia/notes.txt`）。因此：
+### Mod 与整合包玩家
 
-| 已有 | 仍缺（需真实游戏目录 / 有任务后） |
-|------|-----------------------------------|
-| 启动空状态、版本选择空、添加实例对话框、下载侧栏、SMAPI/Mod/Modpack、设置、主题 | 启动页**就绪**态（**启动游戏**可点） |
-| | 实例内 **Mod管理**（版本设置 / 启动页 SMAPI 实例） |
-| | 导航 **任务** 页非空列表与选中详情（进行中/失败/Collection 进度） |
-| | SteamCMD 登录下载、Nexus 登录全流程 |
+- [Mod 管理](./docs/features/Mod-Management) — 高级搜索语法、标签分类、冲突检测、汉化更新与备份恢复
+- [NexusMods 集成](./docs/features/NexusMods-Integration) — OAuth 登录、`nxm://` 协议配置与免费/会员下载说明
+- [Modpack 整合包](./docs/features/Modpack-Support) — 导入第三方整合包与导出清单包
+- [版本隔离](./docs/features/Version-Isolation) — 弄清 Mod、SMAPI、资源文件与存档的隔离边界
+- [下载管理器](./docs/features/Download-Manager) — 查看分片进度、Collection 安装进度与失败排障建议
 
-官网 [svl.qzz.io](https://svl.qzz.io/) 已更新为跨平台产品门户。
+### Android 尝鲜与测试
 
-| 章节 | 进度 | 状态 | 最后更新 |
-|------|------|------|----------|
-| **快速开始** | | | |
-| ├─[安装指南](./docs/tutorials/Installation) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ Gitee v1.2.0.0 已同步；匿名统计 FAQ | 2026-11-04 |
-| ├─[初次使用](./docs/tutorials/Getting-Started) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 实机缺口节（需 Base 才能补任务/启动就绪图） | 2026-11-04 |
-| ├─[创建游戏实例](./docs/tutorials/Creating-Instance) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ SMAPI 命名对话框标题变体 | 2026-11-04 |
-| └─[安装 Mods](./docs/tutorials/Installing-Mods) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ Mod 搜索水印与类型筛选提示 | 2026-11-04 |
-| **功能文档** | | | |
-| ├─[游戏实例管理](./docs/features/Instance-Management) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ SMAPI 命名校验交叉引用 | 2026-11-04 |
-| ├─[Mod 管理](./docs/features/Mod-Management) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 下载页安装目标两路对话框文案 | 2026-11-04 |
-| ├─[NexusMods 集成](./docs/features/NexusMods-Integration) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ Collection 行 Phase/跳过条件交叉引用 | 2026-11-04 |
-| ├─[Modpack 整合包](./docs/features/Modpack-Support) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ Collection StepText 交叉引用 | 2026-11-04 |
-| ├─[下载管理器](./docs/features/Download-Manager) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 任务页 AdviceTitle / 行操作启用表 | 2026-11-04 |
-| └─[主题与外观](./docs/features/Theming) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ GameCursor 星露谷指针素材表 | 2026-11-04 |
-| **高级功能** | | | |
-| ├─[版本隔离](./docs/features/Version-Isolation) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 删除延后 .svl-delete- 清理 | 2026-11-04 |
-| ├─[SMAPI 管理](./docs/features/SMAPI-Management) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ InstanceName 标题变体与校验文案 | 2026-11-04 |
-| └─[设置与配置](./docs/features/Settings) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ Nexus API 统计 used/limit 格式 | 2026-11-04 |
-| **开发文档** | | | |
-| ├─[项目结构](./docs/development/Project-Structure) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 已按 Avalonia 仓库结构重写 | 2026-11-03 |
-| ├─[技术栈](./docs/development/Tech-Stack) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 已按 Avalonia/.NET 10 重写 | 2026-11-03 |
-| └─[构建指南](./docs/development/Building) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 已对齐 `build.ps1` / `SVL.Avalonia` | 2026-11-03 |
-| **贡献指南** | | | |
-| ├─[对 Wiki 进行贡献](./docs/community/Contributing) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ DialogService Show 方法速查表 | 2026-11-04 |
-| └─[社区资源本地化](./docs/community/Localization-Contributing) | ![已修订](https://img.shields.io/badge/进度-Avalonia_修订-brightgreen) | ✅ 两处贡献本地化 i 正文分流对齐 | 2026-11-04 |
+- [Android 开发状态与使用指引](./docs/android/Overview) — 两条运行路径、启动设置、悬浮菜单、虚拟键盘与手柄兼容
 
-> **说明**：本表只反映 Wiki 是否已按 Avalonia 改过，不代表启动器功能完成度，也不要把「已修订」读成 100%。归档旧稿见 `docs/archive/`（不入 SUMMARY / 侧栏）。
+### 开发者与社区贡献
 
-## Android 开发预览
-
-- [Android 开发状态与运行路径](./docs/android/Overview)
-
-## 文档导航
-
-### 快速开始
-
-- [安装指南](./docs/tutorials/Installation) - 下载和安装 SVL（Win / Linux / macOS）
-- [初次使用](./docs/tutorials/Getting-Started) - 第一次使用 SVL
-- [创建游戏实例](./docs/tutorials/Creating-Instance) - 创建和管理游戏实例
-- [安装 Mods](./docs/tutorials/Installing-Mods) - 下载、拖放与本地安装
-
-### 功能文档
-
-- [游戏实例管理](./docs/features/Instance-Management)
-- [Mod 管理](./docs/features/Mod-Management)
-- [NexusMods 集成](./docs/features/NexusMods-Integration)
-- [Modpack 整合包](./docs/features/Modpack-Support)
-- [下载管理器](./docs/features/Download-Manager)
-- [主题与外观](./docs/features/Theming)
-
-### 高级功能
-
-- [版本隔离](./docs/features/Version-Isolation)
-- [SMAPI 管理](./docs/features/SMAPI-Management)
-- [设置与配置](./docs/features/Settings)
-
-### 开发文档
-
-- [项目结构](./docs/development/Project-Structure)
-- [技术栈](./docs/development/Tech-Stack)
-- [构建指南](./docs/development/Building)
-
-### 贡献指南
-
-- [对 Wiki 进行贡献](./docs/community/Contributing)
-- [社区资源本地化](./docs/community/Localization-Contributing)
-
-## 为 Wiki 做出贡献
-
-欢迎修错别字、补教程、报文档问题。
-
-1. Fork 本仓库
-2. 用 Markdown 编辑
-3. 提交 Pull Request，写清改了什么
-
-详见 [Wiki 贡献指南](./docs/community/Contributing)。
-
-## 链接
-
-- **源码**: [SVL-StardewValleyLauncher](https://github.com/panda-lsy/SVL-StardewValleyLauncher)
-- **问题反馈**: [Issues](https://github.com/panda-lsy/SVL-StardewValleyLauncher/issues)
-- **发布下载**: [Releases](https://github.com/panda-lsy/SVL-StardewValleyLauncher/releases)
-- **赞助**: [爱发电](https://ifdian.net/a/mcshengxia)
+- [项目结构](./docs/development/Project-Structure) · [技术栈](./docs/development/Tech-Stack) · [构建指南](./docs/development/Building)
+- [对 Wiki 进行贡献](./docs/community/Contributing) · [社区资源本地化](./docs/community/Localization-Contributing)
 
 ## 系统要求
 
-| 项目 | 要求 |
-|------|------|
-| 操作系统 | Windows 10/11、Linux x64、macOS 14+ |
-| 运行时 | 自包含包无需本机 .NET；轻量包需 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)（架构一致） |
+| 项目 | 桌面版要求 |
+| --- | --- |
+| 操作系统 | Windows 10/11、Linux x64（建议 XDG 桌面环境）、macOS 14+ |
+| 运行时 | 自包含包无需本机安装 .NET；轻量包（含 `requires_dotnet10`）需对应架构的 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
 | 从源码构建 | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) |
-| 游戏 | Stardew Valley（Steam / GOG 等） |
+| 游戏本体 | 正版《星露谷物语》（Steam / GOG 等） |
 
-详细安装见 [安装指南](./docs/tutorials/Installation)。
+## 常用链接
 
-## 许可证
-
-SVL 基于 [Apache License 2.0](https://github.com/panda-lsy/SVL-StardewValleyLauncher/blob/main/LICENSE) 开源。
+- **官方网站**：[svl.qzz.io](https://svl.qzz.io/)
+- **下载中心**：[svl.qzz.io/download](https://svl.qzz.io/download/)
+- **源代码仓库**：[GitHub](https://github.com/panda-lsy/SVL-StardewValleyLauncher) · [Gitee 镜像](https://gitee.com/mc_shengxia/SVL-StardewValleyLauncher)
+- **问题反馈**：[GitHub Issues](https://github.com/panda-lsy/SVL-StardewValleyLauncher/issues)
+- **赞助支持**：[爱发电](https://ifdian.net/a/mcshengxia)
+- **开源许可**：[Apache License 2.0](https://github.com/panda-lsy/SVL-StardewValleyLauncher/blob/main/LICENSE)
 
 ---
 
 <p align="center">
-  <i>如果这个项目对你有帮助，请考虑给个 ⭐ Star 支持一下！</i>
+  <i>如果这个项目对你有帮助，欢迎在 GitHub 点个 Star 支持一下！</i>
 </p>
