@@ -40,20 +40,20 @@
 
 - 选择平台（NexusMods/Curseforge/Unique ID）和资源类型（Mod / 整合包（Modpack） / 合集（Collection））
 - 填写资源 ID 或尾链（NexusMods 的 Collection 链接，如 `https://www.nexusmods.com/games/stardewvalley/collections/tckf0m`，其尾链为 ``tckf0m``）
-- 可以填写你作为贡献者的昵称，在后续提交成功并并入仓库后，你会在 SVL 启动器内对应的资源下载页面看到你的大名！
+- 可以填写你的昵称。贡献合并后，其他用户可在资源详情中查看贡献者。
+- 点击「确定并加载信息」，获取平台原始信息与仓库已有内容。
 
-  ![contributor.png](image/Localization-Contributing/contributor.png)
-- 点击"确定并加载信息"按钮获取平台原始信息与仓库现有内容
+#### 从启动器直接进入贡献页
 
-Avalonia 两处 **i** 说明文案不同，勿混用：
-- **下载资源详情**（`ModDetailsPageViewModel.ShowLocalizationContributorInfoAsync`）：消息框标题「贡献本地化」；正文以「贡献本地化说明」起头，说明点 **贡献本地化** 可跳转社区页补充中文译名与说明；有贡献者则附「当前资源的本地化贡献者：…」，否则「当前资源还没有人进行汉化贡献，欢迎前往贡献页面参与补充。」
-- **本地 Mod 详情**（`DialogService` 绑到 `LocalModDetailDialog`）：同标题「贡献本地化」；正文「点击“贡献本地化”可打开社区贡献页面，为当前 Mod 提交中文名称与描述。\n\n若已在列表中看到依赖项，可先点击依赖进行快速筛选和核对。」
+**还没安装资源？** 在「下载」中搜索并打开资源详情，点击右上方的 **贡献本地化**。旁边的 **i** 可以查看贡献说明和已有贡献者。
 
-点 **贡献本地化** 本身会打开贡献页并尽量预填 Unique ID / 标题 / 描述。网页端仍可手动选平台与 ID。
+![下载资源详情中的贡献本地化入口](../tutorials/image/avalonia/smapi-detail.png)
 
-![faster1.png](image/Localization-Contributing/faster1.png)
+**已经安装了 Mod？** 在「版本设置 → Mod管理」打开该 Mod 的详情，核对唯一 ID 后点击 **贡献本地化**。这个窗口中的 **i** 显示本地 Mod 的贡献说明。
 
-![faster2.png](image/Localization-Contributing/faster2.png)
+![本地 Mod 详情中的唯一 ID 和贡献本地化入口](../tutorials/image/avalonia/local-detail.png)
+
+启动器会尽量预填已有信息。如果有缺项，请在网页上确认平台和资源 ID 后再继续。
 
 ### 2.完善内容
 

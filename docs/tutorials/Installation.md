@@ -2,9 +2,9 @@
 
 本指南帮助你下载并安装跨平台版 SVL（**Avalonia / .NET 10**），覆盖 Windows、Linux 与 macOS。
 
-![SVL 桌面版主界面（Linux · v1.2.0.0）](./image/avalonia/main.png)
+![SVL 桌面版启动页（新版 Avalonia 界面）](./image/avalonia/main.png)
 
-*安装完成并首次启动后的 SVL 主界面*
+*图中已选择示例实例「春日农场」。首次启动若显示「暂无实例」，请先点击左侧的「版本选择」添加游戏目录。*
 
 > **版本提示：** 下载时请选择跨平台新架构的 **Pre-release** 版本（如 `v1.2.0.0`「新架构预览版」）。GitHub 的 `Latest` 标签若仍指向旧版 WPF `v1.1.8.6`，请勿将其作为新架构安装包。Gitee 镜像已同步发布对应版本资源。
 

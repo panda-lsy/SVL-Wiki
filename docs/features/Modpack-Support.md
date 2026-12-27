@@ -36,6 +36,8 @@ SVL 支持导入本地整合包、在线搜索安装整合包与 Nexus Collectio
 
 ## 导出当前实例为整合包
 
+![导出整合包时选择清单、配置与需要的 Mod](../tutorials/image/avalonia/export.png)
+
 进入目标实例的 **版本设置 → 导出**：
 
 | 选项 | 说明 |

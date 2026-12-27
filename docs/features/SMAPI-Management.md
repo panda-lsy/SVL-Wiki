@@ -38,6 +38,8 @@
 
 ## 更换或更新 SMAPI
 
+![自动安装页中的安装与更改 SMAPI 入口](../tutorials/image/avalonia/auto-install.png)
+
 1. 打开对应实例的 **版本设置 → 自动安装**。
 2. 点击 **安装 / 更改 SMAPI**。
 3. 在弹出的版本选择窗中挑选下载源（GitHub / CurseForge）与目标版本号，点击 **确认安装**。

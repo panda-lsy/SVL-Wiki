@@ -2,9 +2,9 @@
 
 SVL 支持在应用内安全登录 NexusMods、搜索浏览模组与 Collection、查看 API 请求额度，并通过 `nxm://` 协议承接浏览器一键下载回调。
 
-![设置页入口](../tutorials/image/avalonia/settings.png)
+![下载设置入口](../tutorials/image/avalonia/download-settings.png)
 
-*进入「设置」后，在左侧切换到「下载设置」即可找到 NexusMods 账户与 NXM 协议卡片*
+*进入「设置 → 下载设置」，在右侧向下滚动即可找到 NexusMods 账户与 NXM 协议卡片。*
 
 ## 登录 NexusMods 账户
 
@@ -18,11 +18,9 @@ SVL 支持在应用内安全登录 NexusMods、搜索浏览模组与 Collection�
 
 ## 搜索与下载
 
-![下载页总览](../tutorials/image/avalonia/downloads.png)
-
 ![下载页 Mod 搜索](../tutorials/image/avalonia/mods.png)
 
-*当登录凭证过期时，下载页顶部会显示提醒条幅，支持一键去登录或选择隐藏提示*
+*在「下载 → Mod」中搜索，结果卡片上的 NexusMods 标签表示资源来源。*
 
 1. 前往 **下载 → Mod** 或 **Modpack** 搜索资源。
 2. 打开详情页选择目标文件版本并点击 **安装**，随后在 **任务** 页查看进度。
