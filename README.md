@@ -21,15 +21,22 @@
 
 **SVL（Stardew Valley Launcher）** 是一款开源的《星露谷物语》启动器与 Mod 管理器。桌面端基于 **Avalonia UI + .NET 10** 构建，支持 **Windows、macOS 与 Linux**；帮助你轻松管理多套游戏实例、一键安装 SMAPI 与 Mod、对接 NexusMods / CurseForge，以及导入导出整合包。
 
-![SVL 桌面版主界面（Linux · v1.2.0.0）](./docs/tutorials/image/avalonia/main.png)
+![SVL 桌面版启动页（新版 Avalonia 界面）](./docs/tutorials/image/avalonia/main.png)
 
-*SVL 桌面端主界面（暖羊皮纸风格）*
+*桌面版启动页 · Windows，浅色主题。下文的桌面截图使用新版界面和示例数据，「春日农场」是演示用的 SMAPI 实例。*
 
 > **Android 开发预览提示：** Android 版目前处于开发与真机测试阶段，**尚未正式发布**。已实现横屏启动器、按版本独立的启动设置、FCL 风格虚拟键盘与鼠标键、游戏内 FPS / 分辨率悬浮菜单及手柄兼容，详情请参阅 [Android 开发状态与使用指引](./docs/android/Overview)。
 
 ![SVL Android 横屏启动器开发预览](./docs/android/image/launcher-home.png)
 
 *Android 开发预览横屏启动器（实机截图）*
+
+## 把农场带到另一台设备
+
+桌面开发版和 Android 开发预览已加入存档管理。手机请选择 SVL 的 Steam PC 实例。两台设备需要分别安装相同的 Mod 组合。
+
+- [备份和恢复农场](./docs/tutorials/Save-Management) · 设置自动备份、导出 ZIP、回到前一天或撤销误覆盖。
+- [电脑与手机同步存档](./docs/tutorials/Save-Sync) · 扫码、输入配对码、记住设备，以及两端进度不一致时如何选择。
 
 ## 核心功能
 
@@ -63,7 +70,7 @@
 
 ### Android 尝鲜与测试
 
-- [Android 开发状态与使用指引](./docs/android/Overview) — 两条运行路径、启动设置、悬浮菜单、虚拟键盘与手柄兼容
+- [Android 开发状态与使用指引](./docs/android/Overview) — 两条运行路径、存档同步、大型整合包实测、启动设置与手柄兼容
 
 ### 开发者与社区贡献
 

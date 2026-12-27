@@ -13,6 +13,12 @@ try{
  const out=join(dir,'out'),target=join(dir,'target');
  console.log(run('scripts/prepare-wiki-mirror.mjs',['.',out]));
  const m=JSON.parse(await readFile(join(out,'.svl-mirror-manifest.json'),'utf8'));
+ for(const page of ['Save-Management','Save-Sync']){
+  const key='tutorials-'+page;
+  assert(m.files[key+'.md']);
+  for(const index of ['Home.md','_Sidebar.md','SUMMARY.md','android-Overview.md'])
+   assert((await readFile(join(out,index),'utf8')).includes(']('+key+')'),index+' -> '+key);
+ }
  assert(m.files['Home.md']&&m.files['android-Overview.md']&&m.files['docs/tutorials/image/avalonia/main.png']);
  assert((await readFile(join(out,'features-Instance-Management.md'),'utf8')).includes('](docs/tutorials/image/avalonia/main.png)'));
  assert((await readFile(join(out,'tutorials-Getting-Started.md'),'utf8')).includes('](features-Settings)'));

@@ -48,7 +48,9 @@ export default defineConfig({
           { text: '安装指南', link: '/docs/tutorials/Installation' },
           { text: '初次使用', link: '/docs/tutorials/Getting-Started' },
           { text: '创建游戏实例', link: '/docs/tutorials/Creating-Instance' },
-          { text: '安装 Mod', link: '/docs/tutorials/Installing-Mods' }
+          { text: '安装 Mod', link: '/docs/tutorials/Installing-Mods' },
+          { text: '存档管理与恢复', link: '/docs/tutorials/Save-Management' },
+          { text: '电脑与手机同步存档', link: '/docs/tutorials/Save-Sync' }
         ]
       },
       {

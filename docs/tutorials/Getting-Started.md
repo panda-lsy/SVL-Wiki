@@ -46,7 +46,7 @@
 4. 选择要关联的 **Base** 路径，并输入新实例名称（例如 `我的农场`）。
 5. 前往 **任务** 页查看安装进度；完成后回到 **版本选择**，就能在 **Versions** 分组下看到新实例。
 
-![下载页 SMAPI 与任务摘要](./image/avalonia/downloads.png)
+![下载页 SMAPI 与任务摘要](./image/avalonia/smapi.png)
 
 *下载页：左侧切换下载类别并显示当前/历史任务摘要*
 
@@ -61,9 +61,9 @@
 
 *Mod 搜索页：支持按来源、游戏版本与类型筛选*
 
-![设置页](./image/avalonia/settings.png)
+![设置中的下载设置](./image/avalonia/download-settings.png)
 
-*设置页：在此配置基本偏好、下载代理、NexusMods 账户与主题外观*
+*选择「下载设置」，在右侧向下滚动到「NexusMods 账户」。*
 
 ## 第四步：启动游戏
 
@@ -71,6 +71,7 @@
 
 ## 下一步
 
+- [管理农场存档](./Save-Management) · [把进度同步到另一台设备](./Save-Sync)（开发版）
 - [创建游戏实例](./Creating-Instance) — 了解三种创建实例的方法与整合包导入
 - [安装 Mod](./Installing-Mods) — 学习筛选搜索、拖放安装、启用禁用与更新检测
 - [Modpack 整合包](../features/Modpack-Support) — 导入与导出整合包

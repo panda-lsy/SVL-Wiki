@@ -8,6 +8,8 @@
 - [初次使用](./docs/tutorials/Getting-Started)
 - [创建实例](./docs/tutorials/Creating-Instance)
 - [安装 Mod](./docs/tutorials/Installing-Mods)
+- [存档管理与恢复](./docs/tutorials/Save-Management)
+- [电脑与手机同步存档](./docs/tutorials/Save-Sync)
 
 ## 📦 功能文档
 

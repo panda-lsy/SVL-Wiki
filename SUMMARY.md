@@ -8,6 +8,8 @@
 * [初次使用](docs/tutorials/Getting-Started.md)
 * [创建游戏实例](docs/tutorials/Creating-Instance.md)
 * [安装 Mod](docs/tutorials/Installing-Mods.md)
+* [存档管理与恢复](docs/tutorials/Save-Management.md)
+* [电脑与手机同步存档](docs/tutorials/Save-Sync.md)
 
 ## Android 开发预览
 
